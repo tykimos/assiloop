@@ -1,9 +1,9 @@
-# AssiWorks Loop CLI - Product Requirements Document
+# AssiLoop CLI - Product Requirements Document
 
 ## 1. 개요
 
 ### 1.1 제품 소개
-AssiWorks Loop CLI는 **Claude Agent SDK**를 기반으로 한 AI 코딩 어시스턴트입니다. Claude Code와 동일한 도구 및 에이전트 루프를 사용하여 파일 읽기/쓰기, 명령 실행, 웹 검색 등 다양한 개발 작업을 자율적으로 수행합니다.
+AssiLoop CLI는 **Claude Agent SDK**를 기반으로 한 AI 코딩 어시스턴트입니다. Claude Code와 동일한 도구 및 에이전트 루프를 사용하여 파일 읽기/쓰기, 명령 실행, 웹 검색 등 다양한 개발 작업을 자율적으로 수행합니다.
 
 ### 1.2 핵심 가치
 - **순정 Claude Agent SDK 사용**: GLM 등 다른 모델 없이 Claude만 사용
@@ -46,7 +46,7 @@ python-dotenv = ">=1.0.0"      # 환경 변수
 
 ### 3.1 프로젝트 구조 (간소화)
 ```
-assiworks_loop/
+assiloop/
 ├── loop/
 │   ├── __init__.py
 │   ├── agent/                    # Claude Agent SDK 래퍼 (얇은 레이어)
@@ -143,7 +143,7 @@ assiworks_loop/
 | 커스텀 도구 | ❌ | ✅ |
 | 용도 | 단일 작업 | 대화형 세션 |
 
-**AssiWorks Loop는 `ClaudeSDKClient`를 사용합니다.**
+**AssiLoop은 `ClaudeSDKClient`를 사용합니다.**
 - 세션 내 대화 연속성 필요
 - Ralph Loop에서 interrupt 지원 필요
 - 커스텀 hooks 필요
@@ -164,7 +164,7 @@ async def run_session():
     options = ClaudeAgentOptions(
         allowed_tools=["Read", "Write", "Edit", "Bash", "Glob", "Grep"],
         permission_mode="acceptEdits",
-        system_prompt="You are AssiWorks Loop, an AI coding assistant.",
+        system_prompt="You are AssiLoop, an AI coding assistant.",
         cwd="/path/to/project"
     )
 
@@ -373,9 +373,15 @@ class RalphLoop:
 
 ## 6. 설정 관리
 
-### 6.1 환경 변수 (`.env`)
+### 6.1 인증 및 환경 변수
+Claude Code 구독 인증 사용 (API 키 불필요):
 ```bash
-ANTHROPIC_API_KEY=sk-ant-...
+# 최초 1회 실행
+claude setup-token
+```
+
+환경 변수 (`.env`):
+```bash
 CLAUDE_MODEL=claude-sonnet-4-20250514
 LOG_LEVEL=INFO
 ```
@@ -401,7 +407,7 @@ tools:
 
 session:
   persistence_enabled: true
-  persistence_dir: ".assiworks/sessions"
+  persistence_dir: ".assiloop/sessions"
   auto_save: true
 
 ralph:
@@ -430,7 +436,7 @@ class Config:
     cwd: Optional[str] = None
 
     # 세션
-    session_dir: str = ".assiworks/sessions"
+    session_dir: str = ".assiloop/sessions"
 
     # Ralph Loop
     ralph_max_iterations: int = 100
@@ -463,12 +469,12 @@ class Config:
 
 #### 7.1.1 시작 배너
 ```
-╭───────────────────────────────────────╮
-│     ▄▀█ █▀ █▀ █ █ █ █▀█ █▀█ █▄▀ █▀   │
-│     █▀█ ▄█ ▄█ █ ▀▄▀▄▀ █▄█ █▀▄ █ █ ▄█ │
-│              LOOP v0.3.0              │
-│       Powered by Claude Agent SDK     │
-╰───────────────────────────────────────╯
+╭─────────────────────────────────────╮
+│      ▄▀█ █▀ █▀ █ █   █▀█ █▀█ █▀█   │
+│      █▀█ ▄█ ▄█ █ █▄▄ █▄█ █▄█ █▀    │
+│          ASSILOOP v0.3.0            │
+│     Powered by Claude Agent SDK     │
+╰─────────────────────────────────────╯
 Model: claude-sonnet-4  Session: abc123...
 Working dir: /path/to/project
 Type /help for commands
@@ -606,8 +612,8 @@ from claude_agent_sdk import (
     ProcessError
 )
 
-class AssiWorksError(Exception):
-    """Base error for AssiWorks Loop"""
+class AssiLoopError(Exception):
+    """Base error for AssiLoop"""
     pass
 
 class AgentError(AssiWorksError):

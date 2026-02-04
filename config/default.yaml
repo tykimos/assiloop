@@ -1,0 +1,45 @@
+# AssiLoop Default Configuration
+
+agent:
+  model: "claude-sonnet-4-20250514"
+  permission_mode: "acceptEdits"
+
+tools:
+  allowed:
+    - Read
+    - Write
+    - Edit
+    - Bash
+    - Glob
+    - Grep
+    - WebFetch
+    - WebSearch
+  bash_blocked_commands:
+    - "rm -rf /"
+    - "dd if="
+    - "mkfs"
+    - "> /dev/sda"
+
+session:
+  persistence_enabled: true
+  persistence_dir: ".assiloop/sessions"
+  auto_save: true
+
+ralph:
+  max_iterations: 100
+  no_progress_threshold: 3
+  same_error_threshold: 5
+
+persona:
+  enabled: true
+  dir: ".assiloop/persona"
+
+heartbeat:
+  enabled: false
+  every: "30m"
+  prompt: "Read HEARTBEAT.md if it exists. Follow it strictly. If nothing needs attention, reply HEARTBEAT_OK."
+  ack_max_chars: 300
+  active_hours:
+    start: "08:00"
+    end: "24:00"
+    timezone: "local"
